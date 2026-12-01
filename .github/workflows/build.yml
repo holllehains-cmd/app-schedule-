@@ -1,0 +1,44 @@
+name: Build Schedule Widget APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Android SDK
+        run: |
+          ANDROID_SDK=/usr/local/lib/android/sdk
+          echo "y" | $ANDROID_SDK/cmdline-tools/latest/bin/sdkmanager \
+            "platforms;android-34" \
+            "build-tools;34.0.0" 2>/dev/null || true
+          echo "ANDROID_HOME=$ANDROID_SDK" >> $GITHUB_ENV
+
+      - name: Setup Gradle wrapper
+        run: |
+          cd $GITHUB_WORKSPACE
+          wget -q https://services.gradle.org/distributions/gradle-8.4-bin.zip -O gradle.zip
+          unzip -q gradle.zip
+          mv gradle-8.4 gradle-dist
+          ./gradle-dist/bin/gradle wrapper --gradle-version 8.4 2>/dev/null || true
+          chmod +x gradlew
+
+      - name: Build APK
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: schedule-widget-apk
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
