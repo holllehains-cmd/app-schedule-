@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0D0D16"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/tv_day"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="#F9FAFB"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#6B7280"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:weightSum="2">
+
+        <!-- Left: hero card -->
+        <LinearLayout
+            android:id="@+id/hero_card"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="#111827"
+            android:padding="10dp"
+            android:layout_marginEnd="6dp">
+
+            <TextView
+                android:id="@+id/tv_hero_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#7ECFFF"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="3dp" />
+
+            <TextView
+                android:id="@+id/tv_hero_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#E0F4FF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <TextView
+                android:id="@+id/tv_hero_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#7ECFFF"
+                android:textSize="12sp"
+                android:layout_marginTop="2dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="4dp">
+
+                <TextView
+                    android:id="@+id/tv_hero_room"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="#4B96BE"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tv_hero_left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#7ECFFF"
+                    android:textSize="10sp"
+                    android:textStyle="italic" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Right: next 3 lessons -->
+        <LinearLayout
+            android:id="@+id/side_card"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="#111827"
+            android:padding="8dp">
+
+            <TextView
+                android:id="@+id/tv_next_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#6B7280"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp" />
+
+            <LinearLayout android:id="@+id/row1"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:id="@+id/r1_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="#A594F9" android:textSize="10sp" android:layout_marginEnd="5dp"/>
+                <TextView android:id="@+id/r1_name" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:textColor="#D4C9FF" android:textSize="11sp" android:maxLines="1" android:ellipsize="end"/>
+                <TextView android:id="@+id/r1_room" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="#4B5563" android:textSize="10sp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/row2"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:id="@+id/r2_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="#6B7280" android:textSize="10sp" android:layout_marginEnd="5dp"/>
+                <TextView android:id="@+id/r2_name" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:textColor="#9CA3AF" android:textSize="11sp" android:maxLines="1" android:ellipsize="end"/>
+                <TextView android:id="@+id/r2_room" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="#374151" android:textSize="10sp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/row3"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:id="@+id/r3_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="#6B7280" android:textSize="10sp" android:layout_marginEnd="5dp"/>
+                <TextView android:id="@+id/r3_name" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:textColor="#9CA3AF" android:textSize="11sp" android:maxLines="1" android:ellipsize="end"/>
+                <TextView android:id="@+id/r3_room" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="#374151" android:textSize="10sp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
